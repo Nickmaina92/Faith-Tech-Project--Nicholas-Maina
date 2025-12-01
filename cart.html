@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cart - BMW Spare Parts Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="cart">
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">BMW</div>
+        <span>Spare Parts Store</span>
+      </a>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search parts (e.g. brake pad)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="user-greeting" id="userGreeting">Guest</div>
+        <div class="cart-indicator" id="cartIndicator">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login / Sign Up</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section>
+      <h2 class="section-title">Shopping Cart</h2>
+      <p class="muted">Review your selected items, adjust quantities, and proceed to payment.</p>
+
+      <div id="cartEmptyMessage" class="card" style="display:none;">
+        Your cart is empty. Browse our <a href="products.html">products</a> to add items.
+      </div>
+
+      <div id="cartContent">
+        <table class="cart-table">
+          <thead>
+          <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th class="text-right">Subtotal</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody id="cartTableBody"></tbody>
+          <tfoot>
+          <tr>
+            <td colspan="4" class="text-right">Total:</td>
+            <td class="text-right" id="cartTotalCell">$0.00</td>
+            <td></td>
+          </tr>
+          </tfoot>
+        </table>
+
+        <div style="margin-top:0.75rem; display:flex; justify-content:flex-end; gap:0.5rem; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="products.html">Continue Shopping</a>
+          <button class="btn btn-primary" id="proceedToPaymentBtn">Proceed to Payment →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> BMW Spare Parts Store. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

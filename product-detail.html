@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Details - BMW Spare Parts Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="detail">
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">BMW</div>
+        <span>Spare Parts Store</span>
+      </a>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search parts (e.g. brake pad)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="user-greeting" id="userGreeting">Guest</div>
+        <div class="cart-indicator" id="cartIndicator">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login / Sign Up</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="productDetailSection">
+      <button class="btn btn-sm" id="backToProductsBtn" type="button">← Back to Products</button>
+      <h2 class="section-title" id="detailName">Product Details</h2>
+
+      <div class="product-detail-layout">
+        <div class="detail-card">
+          <div id="detailImage"></div>
+        </div>
+        <div>
+          <div class="detail-card">
+            <div class="detail-meta" id="detailMeta"></div>
+            <div class="detail-price" id="detailPrice">$0.00</div>
+            <p id="detailDescription"></p>
+
+            <div class="detail-actions">
+              <button class="btn btn-primary" id="detailAddToCartBtn">Add to Cart</button>
+              <button class="btn btn-outline" type="button" id="goToCartFromDetailBtn">View Cart</button>
+            </div>
+          </div>
+
+          <div class="feedback-card">
+            <h3>Leave Feedback</h3>
+            <p class="muted">Tell us what you think about this part.</p>
+            <form id="feedbackForm">
+              <div class="form-row">
+                <div style="flex:1;">
+                  <label for="feedbackName">Name</label>
+                  <input type="text" id="feedbackName" required />
+                </div>
+                <div style="flex:1;">
+                  <label for="feedbackRating">Rating</label>
+                  <select id="feedbackRating" required>
+                    <option value="">Select rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="feedbackComment">Comment</label>
+                <textarea id="feedbackComment" placeholder="Share your experience..." required></textarea>
+              </div>
+              <div class="error-text" id="feedbackError"></div>
+              <div class="success-text" id="feedbackSuccess"></div>
+              <button type="submit" class="btn btn-primary btn-sm">Submit Feedback</button>
+            </form>
+            <p class="muted" style="margin-top:0.5rem; font-size:0.75rem;">
+              Update the SheetDB API URL in <code>app.js</code> to save feedback to Google Sheets/Excel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> BMW Spare Parts Store. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

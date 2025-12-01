@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment - BMW Spare Parts Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="payment">
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">BMW</div>
+        <span>Spare Parts Store</span>
+      </a>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search parts (e.g. brake pad)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="user-greeting" id="userGreeting">Guest</div>
+        <div class="cart-indicator" id="cartIndicator">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login / Sign Up</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section>
+      <h2 class="section-title">Payment & Shipping</h2>
+      <p class="muted">Enter your shipping address and payment details to complete your order.</p>
+
+      <div class="card">
+        <h3>Order Summary</h3>
+        <p>Total items: <span id="summaryItems">0</span></p>
+        <p>Order total: <strong id="summaryTotal">$0.00</strong></p>
+      </div>
+
+      <form id="paymentForm">
+        <div class="card">
+          <h3>Shipping Address</h3>
+          <div class="form-row">
+            <div style="flex:1;">
+              <label for="shipName">Full Name</label>
+              <input type="text" id="shipName" required />
+            </div>
+            <div style="flex:1;">
+              <label for="shipEmail">Email</label>
+              <input type="email" id="shipEmail" required />
+            </div>
+          </div>
+          <div>
+            <label for="shipAddress">Address</label>
+            <input type="text" id="shipAddress" required />
+          </div>
+          <div class="form-row">
+            <div style="flex:1;">
+              <label for="shipCity">City</label>
+              <input type="text" id="shipCity" required />
+            </div>
+            <div style="flex:1;">
+              <label for="shipCountry">Country</label>
+              <input type="text" id="shipCountry" required />
+            </div>
+            <div style="flex:1;">
+              <label for="shipZip">ZIP / Postal</label>
+              <input type="text" id="shipZip" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Payment Details (Fake)</h3>
+          <div>
+            <label for="cardName">Name on Card</label>
+            <input type="text" id="cardName" required />
+          </div>
+          <div>
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" maxlength="19" placeholder="1111 2222 3333 4444" required />
+          </div>
+          <div class="form-row">
+            <div style="flex:1;">
+              <label for="cardExpiry">Expiry (MM/YY)</label>
+              <input type="text" id="cardExpiry" placeholder="08/30" required />
+            </div>
+            <div style="flex:1;">
+              <label for="cardCVV">CVV</label>
+              <input type="password" id="cardCVV" maxlength="4" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="error-text" id="paymentError"></div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+          Pay & Place Order
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> BMW Spare Parts Store. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

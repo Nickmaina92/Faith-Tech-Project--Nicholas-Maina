@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Confirmation - BMW Spare Parts Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="confirmation">
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">BMW</div>
+        <span>Spare Parts Store</span>
+      </a>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search parts (e.g. brake pad)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="user-greeting" id="userGreeting">Guest</div>
+        <div class="cart-indicator" id="cartIndicator">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login / Sign Up</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section>
+      <div class="card">
+        <h2>Thank You for Your Order! 🎉</h2>
+        <p>Your BMW parts order has been received and is now being processed.</p>
+        <p>Order ID: <strong id="orderId">BMW-000000</strong></p>
+        <p>Total Amount: <strong id="orderTotal">$0.00</strong></p>
+        <p class="muted" style="margin-top:0.5rem;">
+          A confirmation email has been (pretend) sent to your inbox with the order details.
+        </p>
+      </div>
+
+      <a class="btn btn-primary" href="products.html">
+        Back to Store
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> BMW Spare Parts Store. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

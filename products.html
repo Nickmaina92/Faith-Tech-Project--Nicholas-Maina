@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products - BMW Spare Parts Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="products">
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">BMW</div>
+        <span>Spare Parts Store</span>
+      </a>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search parts (e.g. brake pad)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="user-greeting" id="userGreeting">Guest</div>
+        <div class="cart-indicator" id="cartIndicator">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login / Sign Up</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section>
+      <h2 class="section-title">All BMW Spare Parts</h2>
+      <p class="muted">Filter, search, and explore our full catalogue.</p>
+
+      <div class="filters">
+        <div>
+          <label for="categoryFilter">Category</label><br />
+          <select id="categoryFilter">
+            <option value="">All</option>
+            <option value="Brakes">Brakes</option>
+            <option value="Suspension">Suspension</option>
+            <option value="Engine">Engine</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Body">Body & Trim</option>
+          </select>
+        </div>
+        <div>
+          <label for="minPrice">Min Price ($)</label><br />
+          <input type="number" id="minPrice" min="0" />
+        </div>
+        <div>
+          <label for="maxPrice">Max Price ($)</label><br />
+          <input type="number" id="maxPrice" min="0" />
+        </div>
+        <div style="margin-left:auto;">
+          <button class="btn btn-sm btn-primary" id="applyFiltersBtn">Apply Filters</button>
+          <button class="btn btn-sm" id="clearFiltersBtn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> BMW Spare Parts Store. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
